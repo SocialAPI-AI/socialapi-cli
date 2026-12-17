@@ -1,7 +1,7 @@
 {
   "name": "socialapi-cli",
   "version": "0.0.0",
-  "description": "Command-line client for the SocialAPI REST API, generated from its OpenAPI spec.",
+  "description": "Official CLI for SocialAPI: read and answer comments, DMs, mentions and reviews, and publish posts, on Instagram, Facebook, TikTok, LinkedIn, X, YouTube and more.",
   "type": "module",
   "bin": {
     "socialapi": "bin/socialapi.mjs"
@@ -25,7 +25,18 @@
     "socialapi",
     "cli",
     "social-media",
-    "api"
+    "api",
+    "social-media-api",
+    "instagram",
+    "facebook",
+    "tiktok",
+    "linkedin",
+    "youtube",
+    "twitter",
+    "comments",
+    "direct-messages",
+    "reviews",
+    "ai-agents"
   ],
   "publishConfig": {
     "access": "public"

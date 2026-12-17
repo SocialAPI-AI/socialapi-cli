@@ -11,7 +11,7 @@ const manifest = buildManifest(spec);
 const docs = ['README.md', 'SKILL.md'].map((name) => ({ name, text: readFileSync(join(root, name), 'utf8') }));
 
 /** The only operations hand-written code and docs may name: sign-in, and the README and SKILL.md examples. */
-const NAMED_OPERATIONS = ['createApiKey', 'getCurrentUser', 'revokeApiKey', 'listAccounts', 'createPost', 'replyToComment', 'uploadMedia', 'getInboxMedia'];
+const NAMED_OPERATIONS = ['createApiKey', 'getCurrentUser', 'revokeApiKey', 'listAccounts', 'createPost', 'replyToComment', 'uploadMedia', 'getInboxMedia', 'listConversations', 'sendMessage', 'listComments', 'listReviews', 'replyToReview', 'getPostMetrics', 'getAnalyticsOverview'];
 
 test('every operation named by hand still exists in the manifest', () => {
   for (const id of NAMED_OPERATIONS) assert.ok(manifest.commands.some((c) => c.operationId === id), id);

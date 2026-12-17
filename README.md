@@ -1,6 +1,17 @@
 # socialapi-cli
 
-`socialapi` is the official command-line client for the [SocialAPI](https://social-api.ai) REST API. Every API operation is a command, generated from the API's OpenAPI spec, so the CLI always covers the whole API reference. Commands print JSON and use stable exit codes, which makes them easy to script and to hand to AI agents.
+[SocialAPI](https://social-api.ai) is one REST API for the social accounts you connect. It reads and answers comments, DMs, mentions and reviews, and publishes and schedules posts, on Instagram, Facebook, Threads, TikTok, LinkedIn, X, YouTube, Pinterest, Google Business Profile, WhatsApp, Telegram, Bluesky and more. `socialapi` is its official command-line client.
+
+With it you can:
+
+- list the accounts you connected: `socialapi list-accounts`
+- read DMs and answer them: `socialapi list-conversations`, `socialapi send-message`
+- read the comments on a post and reply: `socialapi list-comments`, `socialapi reply-to-comment`
+- answer reviews: `socialapi list-reviews`, `socialapi reply-to-review`
+- publish or schedule one post on several accounts at once: `socialapi create-post`
+- fetch post and account analytics: `socialapi get-post-metrics`, `socialapi get-analytics-overview`
+
+Every API operation is a command, so the CLI covers the whole API reference, and a new API release brings its commands with it. Commands print JSON and use stable exit codes, so you can script them or hand them to an AI agent.
 
 ```sh
 npm install -g socialapi-cli
