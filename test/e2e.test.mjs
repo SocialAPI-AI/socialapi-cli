@@ -59,17 +59,17 @@ test('socialapi create-post --text "Hi" --targets ...', async () => {
   assert.deepEqual(JSON.parse(api.requests[0].body.toString()), { text: 'Hi', targets: [{ account_id: 'a1' }, { account_id: 'a2' }] });
 });
 
-test('socialapi reply-to-comment <post_id> --text "Thanks"', async () => {
-  const result = await socialapi(['reply-to-comment', 'p_1', '--text', 'Thanks']);
+test('socialapi reply-to-comment <post_id> --account-id a1 --text "Thanks"', async () => {
+  const result = await socialapi(['reply-to-comment', 'p_1', '--account-id', 'a1', '--text', 'Thanks']);
   assert.equal(result.code, 0, result.stderr);
   assert.equal(api.requests[0].path, '/v1/inbox/comments/p_1');
-  assert.deepEqual(JSON.parse(api.requests[0].body.toString()), { text: 'Thanks' });
+  assert.deepEqual(JSON.parse(api.requests[0].body.toString()), { account_id: 'a1', text: 'Thanks' });
 });
 
 test('--data - reads the body from stdin of the real process', async () => {
-  const result = await socialapi(['reply-to-comment', 'p_1', '--data', '-'], { stdin: '{"text":"piped"}' });
+  const result = await socialapi(['reply-to-comment', 'p_1', '--data', '-'], { stdin: '{"account_id":"a1","text":"piped"}' });
   assert.equal(result.code, 0, result.stderr);
-  assert.deepEqual(JSON.parse(api.requests[0].body.toString()), { text: 'piped' });
+  assert.deepEqual(JSON.parse(api.requests[0].body.toString()), { account_id: 'a1', text: 'piped' });
 });
 
 test('a binary response is written to a piped stdout byte for byte', async () => {

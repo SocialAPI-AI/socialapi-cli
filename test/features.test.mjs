@@ -107,16 +107,16 @@ test('--data takes inline JSON and an individual flag overrides the same field',
 
 test('--data @file reads the body from a file', async () => {
   const file = join(dir, 'body.json');
-  writeFileSync(file, '{"text":"from file"}');
+  writeFileSync(file, '{"account_id":"a1","text":"from file"}');
   const result = await cli(['reply-to-comment', 'p1', '--data', `@${file}`]);
   assert.equal(result.code, 0, result.stderr);
-  assert.deepEqual(bodyOf(api.requests[0]), { text: 'from file' });
+  assert.deepEqual(bodyOf(api.requests[0]), { account_id: 'a1', text: 'from file' });
 });
 
 test('--data - reads the body from stdin', async () => {
-  const result = await cli(['reply-to-comment', 'p1', '--data', '-'], { stdin: '{"text":"from stdin"}' });
+  const result = await cli(['reply-to-comment', 'p1', '--data', '-'], { stdin: '{"account_id":"a1","text":"from stdin"}' });
   assert.equal(result.code, 0, result.stderr);
-  assert.deepEqual(bodyOf(api.requests[0]), { text: 'from stdin' });
+  assert.deepEqual(bodyOf(api.requests[0]), { account_id: 'a1', text: 'from stdin' });
 });
 
 test('--data with a file that does not exist exits 2', async () => {

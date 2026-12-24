@@ -161,7 +161,7 @@ Enum values are listed in each command's `--help`.
 `--data` takes the whole JSON request body, in one of three forms:
 
 ```sh
-socialapi reply-to-comment post_123 --data '{"text":"Thanks"}'
+socialapi reply-to-comment post_123 --data '{"account_id":"acc_1","text":"Thanks"}'
 socialapi reply-to-comment post_123 --data @reply.json
 cat reply.json | socialapi reply-to-comment post_123 --data -
 ```
@@ -179,7 +179,7 @@ Before any request, the CLI checks the arguments and exits with code 2 for a mis
 ```sh
 socialapi list-accounts
 socialapi create-post --text "Hi" --targets '[{"account_id":"acc_1"},{"account_id":"acc_2"}]'
-socialapi reply-to-comment post_123 --text "Thanks"
+socialapi reply-to-comment post_123 --account-id acc_1 --text "Thanks"
 socialapi upload-media --file ./photo.jpg
 socialapi get-inbox-media med_123 --output attachment.jpg
 socialapi list-posts --all
