@@ -41,13 +41,13 @@ test('query flags are sent under their original field names', async () => {
 });
 
 test('reply-to-comment takes the path parameter as a positional argument and sends a JSON body', async () => {
-  const result = await cli(['reply-to-comment', 'post 1/x', '--text', 'Thanks']);
+  const result = await cli(['reply-to-comment', 'post 1/x', '--account-id', 'a1', '--text', 'Thanks']);
   assert.equal(result.code, 0, result.stderr);
   const [req] = api.requests;
   assert.equal(req.method, 'POST');
   assert.equal(req.path, '/v1/inbox/comments/post%201%2Fx');
   assert.match(String(req.headers['content-type']), /^application\/json/);
-  assert.deepEqual(JSON.parse(req.body.toString()), { text: 'Thanks' });
+  assert.deepEqual(JSON.parse(req.body.toString()), { account_id: 'a1', text: 'Thanks' });
 });
 
 test('create-post sends typed body fields: text, arrays of scalars, booleans and JSON arrays of objects', async () => {

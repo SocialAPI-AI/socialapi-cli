@@ -50,7 +50,9 @@ test('path parameters become positional arguments in path order', () => {
   const cmd = buildManifest(spec).commands.find((c) => c.name === 'reply-to-comment');
   assert.deepEqual(cmd.args.map((a) => a.name), ['post_id']);
   assert.deepEqual(cmd.body, { kind: 'json', required: true });
-  assert.deepEqual(cmd.flags.filter((f) => f.in === 'body').map((f) => f.flag).sort(), ['account-id', 'comment-id', 'text']);
+  // Not the exact list: openapi.json follows every API release, and a new optional field must not block it.
+  const flags = cmd.flags.filter((f) => f.in === 'body').map((f) => f.flag);
+  assert.deepEqual(['account-id', 'comment-id', 'text'].filter((f) => !flags.includes(f)), []);
 });
 
 test('$ref and allOf are resolved: create-post has typed body flags', () => {
