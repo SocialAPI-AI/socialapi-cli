@@ -39324,7 +39324,7 @@
             "format": "date-time"
           },
           "billing_currency": {
-            "description": "BillingCurrency is the currency your subscription is billed in: \"usd\"\nor \"eur\". A subscription never changes currency, so plan changes are\npriced in it. Kept after a cancellation; \"\" when you never subscribed.",
+            "description": "BillingCurrency is the currency your subscription is billed in: \"usd\",\n\"eur\", \"gbp\" or \"chf\". A subscription never changes currency, so plan\nchanges are priced in it. Kept after a cancellation; \"\" when you never\nsubscribed.",
             "type": "string",
             "example": "usd"
           },
